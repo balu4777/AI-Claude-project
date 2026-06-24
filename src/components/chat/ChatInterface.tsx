@@ -9,6 +9,7 @@ import { useChat } from "@/lib/contexts/chat-context";
 export function ChatInterface() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { messages, input, handleInputChange, handleSubmit, status } = useChat();
+  const isEmpty = messages.length === 0;
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -24,11 +25,17 @@ export function ChatInterface() {
 
   return (
     <div className="flex flex-col h-full p-4 overflow-hidden">
-      <ScrollArea ref={scrollAreaRef} className="flex-1 overflow-hidden">
-        <div className="pr-4">
+      {isEmpty ? (
+        <div className="flex-1 overflow-hidden">
           <MessageList messages={messages} isLoading={status === "streaming"} />
         </div>
-      </ScrollArea>
+      ) : (
+        <ScrollArea ref={scrollAreaRef} className="flex-1 overflow-hidden">
+          <div className="pr-4">
+            <MessageList messages={messages} isLoading={status === "streaming"} />
+          </div>
+        </ScrollArea>
+      )}
       <div className="mt-4 flex-shrink-0">
         <MessageInput
           input={input}

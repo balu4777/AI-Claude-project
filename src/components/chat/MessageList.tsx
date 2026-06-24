@@ -10,6 +10,34 @@ interface MessageListProps {
   isLoading?: boolean;
 }
 
+function getToolLabel(toolName: string, args?: any): string {
+  const command = args?.command;
+  if (toolName === "str_replace_editor") {
+    switch (command) {
+      case "create":
+        return "Creating file";
+      case "view":
+        return "Reading file";
+      case "str_replace":
+      case "insert":
+        return "Editing file";
+      default:
+        return "Editing file";
+    }
+  }
+  if (toolName === "file_manager") {
+    switch (command) {
+      case "rename":
+        return "Renaming file";
+      case "delete":
+        return "Deleting file";
+      default:
+        return "Managing files";
+    }
+  }
+  return toolName;
+}
+
 export function MessageList({ messages, isLoading }: MessageListProps) {
   if (messages.length === 0) {
     return (
@@ -81,12 +109,12 @@ export function MessageList({ messages, isLoading }: MessageListProps) {
                                 {tool.state === "result" && tool.result ? (
                                   <>
                                     <div className="w-2 h-2 rounded-full bg-emerald-500"></div>
-                                    <span className="text-neutral-700">{tool.toolName}</span>
+                                    <span className="text-neutral-700">{getToolLabel(tool.toolName, tool.args)}</span>
                                   </>
                                 ) : (
                                   <>
                                     <Loader2 className="w-3 h-3 animate-spin text-blue-600" />
-                                    <span className="text-neutral-700">{tool.toolName}</span>
+                                    <span className="text-neutral-700">{getToolLabel(tool.toolName, tool.args)}</span>
                                   </>
                                 )}
                               </div>
